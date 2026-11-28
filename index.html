@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="display-black.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="logo-verde.png" as="image">
-<link rel="stylesheet" href="style.css?v=1128b">
+<link rel="stylesheet" href="style.css?v=1128c">
 <link rel="stylesheet" href="scenes.css?v=1127">
 <link rel="stylesheet" href="bottoni.css">
 
@@ -144,26 +144,98 @@
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 
 <div class="gioco-bar" id="giocoBar">
-  <a class="gioco-link" href="https://play.google.com/store/apps/details?id=it.chriszimbu.publican" target="_blank" rel="noopener">
-    <svg class="gioco-glass" viewBox="0 0 46 62" aria-hidden="true">
-      <defs><clipPath id="gc"><path d="M6 6h34l-4 50a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/></clipPath></defs>
-      <g clip-path="url(#gc)">
-        <rect width="46" height="62" fill="rgba(15,31,24,.12)"/>
-        <g class="g-beer"><rect y="12" width="46" height="52" fill="#f0b53c"/><rect y="12" width="46" height="52" fill="#c9861c" opacity=".25"/></g>
-        <g class="g-fade"><circle class="g-b" cx="17" cy="52" r="1.6" fill="#fbf5df"/><circle class="g-b g-b2" cx="26" cy="54" r="1.3" fill="#fbf5df"/><circle class="g-b g-b3" cx="32" cy="50" r="1.5" fill="#fbf5df"/></g>
-        <g class="g-foam"><rect x="2" y="4" width="42" height="11" rx="5" fill="#fbf5df"/></g>
-      </g>
-      <path d="M6 6h34l-4 50a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="none" stroke="#0f1f18" stroke-width="2.5" stroke-linejoin="round"/>
-    </svg>
-    <span class="gioco-copy">
-      <strong>Sai spillare la birra perfetta?</strong>
-      <span class="gioco-sub">Prova THE PUBLICAN, il gioco di Zimurgo</span>
-      <span class="gioco-go">Scarica gratis su Android</span>
-    </span>
-  </a>
-  <button type="button" class="gioco-x" aria-label="Chiudi il banner" onclick="var b=document.getElementById('giocoBar');b.hidden=true;try{sessionStorage.setItem('gb','1')}catch(e){}">&times;</button>
+  <button class="gb-open" id="gbOpen" type="button" aria-haspopup="dialog">
+    <svg class="gb-mini" viewBox="0 0 46 62" aria-hidden="true"><path d="M6 6h34l-4 50a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#f0b53c" stroke="#0f1f18" stroke-width="3" stroke-linejoin="round"/><rect x="5" y="2" width="36" height="11" rx="5" fill="#fbf5df" stroke="#0f1f18" stroke-width="2"/></svg>
+    <span class="gb-t"><b>Spilli meglio di noi?</b><span>Sfida il barista in 5 secondi</span></span>
+    <span class="gb-pill">PROVA</span>
+  </button>
+  <button type="button" class="gioco-x" id="gbX" aria-label="Chiudi il banner">&times;</button>
 </div>
-<script>try{if(sessionStorage.getItem('gb'))document.getElementById('giocoBar').hidden=true}catch(e){}</script>
+<div class="gb-sheet" id="gbSheet" role="dialog" aria-modal="true" aria-label="Sfida di spillatura" hidden>
+  <button class="gb-close" id="gbClose" type="button" aria-label="Chiudi">&times;</button>
+  <p class="gb-kicker">The Publican · il gioco di Zimurgo</p>
+  <h2>Riesci a spillare la birra perfetta?</h2>
+  <p class="gb-sub" id="gbSub">Tieni premuto per spillare. Lascia andare quando la schiuma tocca la linea.</p>
+  <div class="gb-stage" id="gbStage">
+    <div class="gb-tap"></div><div class="gb-stream" id="gbStream"></div>
+    <svg viewBox="0 0 120 170" aria-hidden="true">
+      <defs><clipPath id="gbc"><path d="M12 14h96l-14 142a8 8 0 0 1-8 7H34a8 8 0 0 1-8-7z"/></clipPath></defs>
+      <path d="M12 14h96l-14 142a8 8 0 0 1-8 7H34a8 8 0 0 1-8-7z" fill="rgba(236,232,216,.06)"/>
+      <g clip-path="url(#gbc)">
+        <rect id="gbBeer" x="0" y="163" width="120" height="0" fill="#f0b53c"/>
+        <rect id="gbBeer2" x="0" y="163" width="120" height="0" fill="#c9861c" opacity=".22"/>
+        <rect id="gbFoam" x="0" y="163" width="120" height="0" fill="#fbf5df"/>
+      </g>
+      <path d="M12 14h96l-14 142a8 8 0 0 1-8 7H34a8 8 0 0 1-8-7z" fill="none" stroke="#ece8d8" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="0" y1="36" x2="120" y2="36" stroke="#6fcf7f" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <text x="118" y="31" text-anchor="end" font-size="8.5" fill="#6fcf7f" font-family="Inter,system-ui,sans-serif" font-weight="700">LIVELLO PERFETTO</text>
+    </svg>
+  </div>
+  <div class="gb-result" id="gbResult">
+    <div class="gb-stars" id="gbStars"></div>
+    <div class="gb-msg" id="gbMsg"></div>
+    <div class="gb-msg2" id="gbMsg2"></div>
+    <a class="gb-cta" href="https://play.google.com/store/apps/details?id=it.chriszimbu.publican" target="_blank" rel="noopener">Scarica gratis su Android</a>
+    <button class="gb-again" id="gbAgain" type="button">Riprova la sfida</button>
+  </div>
+  <div class="gb-play" id="gbPlay">
+    <button class="gb-hold" id="gbHold" type="button">TIENI PREMUTO</button>
+    <p class="gb-hint">Nel gioco ci sono clienti veri da servire, stili di birra diversi e livelli sempre più difficili.</p>
+  </div>
+  <div class="gb-perks"><span>Gratis</span><span>Android</span><span>Stili di birra veri</span><span>50 obiettivi</span></div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('giocoBar');
+  try{if(sessionStorage.getItem('gb'))bar.hidden=true}catch(e){}
+  document.getElementById('gbX').addEventListener('click',function(){bar.hidden=true;try{sessionStorage.setItem('gb','1')}catch(e){}});
+  var sheet=document.getElementById('gbSheet'),hold=document.getElementById('gbHold'),stage=document.getElementById('gbStage'),stream=document.getElementById('gbStream');
+  var beer=document.getElementById('gbBeer'),beer2=document.getElementById('gbBeer2'),foam=document.getElementById('gbFoam');
+  var result=document.getElementById('gbResult'),play=document.getElementById('gbPlay'),sub=document.getElementById('gbSub');
+  var BOT=163,TOP=14,TARGET=36,L=0,pouring=false,raf=0,last=0,done=false;
+  function draw(){
+    var h=L*(BOT-TOP),y=BOT-h;
+    beer.setAttribute('y',y);beer.setAttribute('height',h);beer2.setAttribute('y',y);beer2.setAttribute('height',h);
+    var fh=Math.min(20,Math.max(0,(L-.25)*34));
+    foam.setAttribute('y',y-fh);foam.setAttribute('height',fh+1);
+    stream.style.height=pouring?(BOT*0.9-y+2)+'px':'0';
+  }
+  function frame(t){
+    if(!pouring)return;
+    var dt=Math.min(.05,(t-last)/1000);last=t;
+    L+=dt*(.34+.1*Math.sin(t/260));draw();
+    if(L>=1.04){finish();return}
+    raf=requestAnimationFrame(frame);
+  }
+  function start(e){if(done)return;e.preventDefault();pouring=true;stage.classList.add('pour');hold.classList.add('on');last=performance.now();raf=requestAnimationFrame(frame)}
+  function stop(){if(pouring)finish()}
+  function finish(){
+    pouring=false;cancelAnimationFrame(raf);stage.classList.remove('pour');hold.classList.remove('on');draw();done=true;
+    var top=BOT-L*(BOT-TOP)-Math.min(20,Math.max(0,(L-.25)*34)),d=Math.abs(top-TARGET),s,m,m2;
+    if(L>=1){s=0;m='Traboccata!';m2='Il cliente aspetta ancora. Riprova, nel gioco ogni goccia conta.'}
+    else if(d<=11){s=3;m='Perfetta!';m2='Hai la mano da barista. Nel gioco ti aspettano clienti veri e livelli sempre più difficili.'}
+    else if(d<=22){s=2;m='Quasi!';m2='Bella spillata, ma il barista del pub fa meglio. Riprova o sfida il gioco completo.'}
+    else if(top>TARGET){s=1;m='Un po\u2019 scarica';m2='Il bicchiere non è pieno. Nel gioco il cliente non è così paziente.'}
+    else{s=1;m='Troppo piena';m2='Quasi tutta schiuma. Nel gioco il cliente se ne va scocciato.'}
+    document.getElementById('gbStars').textContent='\u2605'.repeat(s)+'\u2606'.repeat(3-s);
+    document.getElementById('gbMsg').textContent=m;document.getElementById('gbMsg2').textContent=m2;
+    play.style.display='none';sub.style.display='none';result.classList.add('show');
+  }
+  function reset(){L=0;done=false;draw();result.classList.remove('show');play.style.display='';sub.style.display=''}
+  function openS(){reset();sheet.hidden=false;document.documentElement.style.overflow='hidden';document.getElementById('gbClose').focus()}
+  function closeS(){sheet.hidden=true;document.documentElement.style.overflow='';document.getElementById('gbOpen').focus()}
+  hold.addEventListener('pointerdown',start);
+  window.addEventListener('pointerup',stop);window.addEventListener('pointercancel',stop);
+  hold.addEventListener('contextmenu',function(e){e.preventDefault()});
+  hold.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});
+  hold.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')stop()});
+  document.getElementById('gbAgain').addEventListener('click',reset);
+  document.getElementById('gbOpen').addEventListener('click',openS);
+  document.getElementById('gbClose').addEventListener('click',closeS);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeS()});
+  draw();
+})();
+</script>
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Zimurgo Beer &amp; Wine, home">
