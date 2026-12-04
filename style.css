@@ -308,3 +308,32 @@ section[id]{scroll-margin-top:64px}
 .gb-perks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:auto;padding-top:16px}
 .gb-perks span{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:6px 10px;opacity:.9}
 @media (prefers-reduced-motion:reduce){.gioco-bar,.gioco-bar::after,.gb-pill,.gb-cta,.gb-sheet{animation:none}}
+
+/* evento natalizio: neve nella sezione eventi + Babbo Natale con la birra */
+.ev-natale{position:relative;overflow:hidden;background:linear-gradient(180deg,#0d1b2a 0%,#12281e 70%,#0f1f18 100%)}
+.ev-natale>.wrap{position:relative;z-index:2}
+.ev-natale .ev-snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ev-natale .events li{border-color:rgba(236,232,216,.35)}
+.ev-natale .ev-date{background:#b3202f;color:#fff}
+.ev-santa{position:absolute;z-index:3;pointer-events:none;left:0;bottom:6px;width:74px;will-change:transform}
+.ev-santa svg{display:block;width:100%;height:auto;overflow:visible}
+.ev-santa .mug{transform-origin:62px 70px;animation:evCheers 2.4s ease-in-out infinite}
+.ev-santa .bob{animation:evBob .55s ease-in-out infinite alternate}
+.ev-santa .legL{transform-origin:34px 86px;animation:evLegL .55s ease-in-out infinite alternate}
+.ev-santa .legR{transform-origin:46px 86px;animation:evLegR .55s ease-in-out infinite alternate}
+.ev-walk{animation:evWalk 16s linear infinite}
+@keyframes evWalk{0%{transform:translateX(-90px)}100%{transform:translateX(calc(100vw + 20px))}}
+@keyframes evBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes evLegL{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+@keyframes evLegR{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes evCheers{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-24deg) translateY(-4px)}}
+/* variante slitta: attraversa in alto con una curva */
+.ev-sleigh{left:0;top:-4px;bottom:auto;width:210px;animation:evFly 13s linear infinite}
+@keyframes evFly{0%{transform:translate(-230px,6px) rotate(-3deg)}31%{transform:translate(50vw,-2px) rotate(2deg)}62%,100%{transform:translate(calc(100vw + 30px),6px) rotate(-3deg)}}
+.ev-sleigh .mug{transform-origin:92px 50px;animation:evCheers 2.8s ease-in-out infinite}
+.ev-sleigh .bob{animation:evBob 1.1s ease-in-out infinite alternate}
+@keyframes evGalA{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@keyframes evGalB{from{transform:rotate(30deg)}to{transform:rotate(-30deg)}}
+@media (prefers-reduced-motion:reduce){.ev-walk,.ev-sleigh,.ev-santa .mug,.ev-santa .bob,.ev-santa .legL,.ev-santa .legR,.ev-sleigh .bob{animation:none}.ev-walk{transform:translateX(12px)}.ev-sleigh{transform:translate(40vw,10px)}}
+
+.ev-off .ev-santa,.ev-off .ev-santa *{animation-play-state:paused!important}

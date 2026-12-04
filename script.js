@@ -250,6 +250,47 @@
       .catch(function () { /* nessuna recensione: la sezione resta nascosta */ });
   })();
 
+  /* Neve (canvas) e Babbo Natale per la sezione eventi. Uso: zNatale(sezione, "cammina" | "slitta") */
+  function zNatale(sec,variante){
+    if(!sec||sec.__nat)return;sec.__nat=1;sec.classList.add("ev-natale");
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cv=document.createElement("canvas");cv.className="ev-snow";cv.setAttribute("aria-hidden","true");sec.insertBefore(cv,sec.firstChild);
+    var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),fl=[],vis=true,raf=0;
+    function size(){W=sec.clientWidth;H=sec.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(Math.min(90,Math.max(28,W/14)));while(fl.length<n)fl.push(mk(true));fl.length=n}
+    function mk(rand){return{x:Math.random()*W,y:rand?Math.random()*H:-8,r:1+Math.random()*2.6,v:.35+Math.random()*.9,s:Math.random()*6.28,a:.5+Math.random()*.5}}
+    function draw(t){cx.clearRect(0,0,W,H);cx.fillStyle="#fff";
+      for(var i=0;i<fl.length;i++){var f=fl[i];if(!reduce){f.y+=f.v;f.x+=Math.sin(t/1400+f.s)*.4;if(f.y>H+6){fl[i]=f=mk(false);f.x=Math.random()*W}}
+        cx.globalAlpha=f.a;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}
+      cx.globalAlpha=1}
+    function loop(t){draw(t);raf=vis&&!reduce?requestAnimationFrame(loop):0}
+    size();window.addEventListener("resize",size);
+    if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;sec.classList.toggle("ev-off",!vis);if(vis&&!raf&&!reduce)raf=requestAnimationFrame(loop)}).observe(sec);
+    raf=requestAnimationFrame(loop);
+    var d=document.createElement("div");
+    if(variante==="slitta"){d.className="ev-santa ev-sleigh";d.innerHTML=SLEIGH}else{d.className="ev-santa ev-walk";d.innerHTML=WALK}
+    d.setAttribute("aria-hidden","true");sec.appendChild(d);
+  }
+  var WALK='<svg viewBox="0 0 90 112"><g class="bob"><g class="legL"><rect x="28" y="84" width="11" height="20" rx="4" fill="#7a1420"/><rect x="25" y="99" width="17" height="9" rx="4" fill="#2a1a12"/></g><g class="legR"><rect x="43" y="84" width="11" height="20" rx="4" fill="#7a1420"/><rect x="40" y="99" width="17" height="9" rx="4" fill="#2a1a12"/></g><rect x="20" y="42" width="48" height="50" rx="18" fill="#c8252f"/><rect x="20" y="66" width="48" height="8" fill="#1c1410"/><rect x="38" y="64" width="12" height="12" rx="2" fill="#e8a93a"/><rect x="20" y="86" width="48" height="7" rx="3" fill="#fff"/><circle cx="44" cy="30" r="15" fill="#f2c6a0"/><path d="M26 32c0 18 8 26 18 26s18-8 18-26c-5 7-12 9-18 9s-13-2-18-9z" fill="#fff"/><circle cx="39" cy="28" r="2" fill="#1c1410"/><circle cx="50" cy="28" r="2" fill="#1c1410"/><ellipse cx="44.5" cy="33" rx="3" ry="2.2" fill="#e69a8a"/><path d="M28 24c0-14 8-21 17-21 6 0 11 3 14 9 3 5 6 8 10 9l-2 6H28z" fill="#c8252f"/><rect x="26" y="20" width="36" height="9" rx="4.5" fill="#fff"/><circle cx="68" cy="14" r="5.5" fill="#fff"/><path d="M24 50c-8 8-6 22 2 24" stroke="#c8252f" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="27" cy="75" r="5" fill="#fff"/><g class="mug"><path d="M64 50c8 2 12 10 9 18" stroke="#c8252f" stroke-width="9" stroke-linecap="round" fill="none"/><rect x="62" y="42" width="20" height="26" rx="4" fill="#f0b53c" stroke="#ece8d8" stroke-width="3"/><path d="M82 48h5a5 5 0 0 1 0 14h-5" fill="none" stroke="#ece8d8" stroke-width="3"/><path d="M60 42c0-7 6-9 9-6 2-4 8-4 10 0 4-1 6 3 4 6z" fill="#fff8e0"/><circle cx="70" cy="70" r="5" fill="#fff"/></g></g></svg>';
+  function RENNA(tx,ty,ph){
+   function leg(x,alt){return '<g style="transform-origin:'+(x+2.5)+'px 7px;animation:evGal'+(alt?'B':'A')+' .38s ease-in-out infinite alternate"><rect x="'+x+'" y="7" width="5" height="17" rx="2.5" fill="#6b4328"/><rect x="'+(x-.5)+'" y="21" width="6" height="4" rx="2" fill="#2a1a12"/></g>'}
+   return '<g transform="translate('+tx+','+ty+')">'+leg(-17,ph)+leg(-9,!ph)+leg(9,!ph)+leg(17,ph)+
+   '<path d="M-22 -2c-5 2-8 6-6 10" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>'+
+   '<ellipse cx="0" cy="0" rx="23" ry="11" fill="#8a5a3a"/><ellipse cx="2" cy="5" rx="17" ry="5" fill="#a9754d"/>'+
+   '<path d="M14 -4l12-14" stroke="#8a5a3a" stroke-width="9" stroke-linecap="round"/>'+
+   '<circle cx="28" cy="-19" r="7.5" fill="#8a5a3a"/><ellipse cx="35" cy="-17" rx="5.5" ry="4.2" fill="#a9754d"/><circle cx="39.5" cy="-17.5" r="3" fill="#e0262f"/><circle cx="27" cy="-21" r="1.5" fill="#1c1410"/>'+
+   '<path d="M24 -25l-3-10m3 10l5-11m-5 11l-9-5m13-6l-3-4m3 4l5-3" stroke="#5a3a22" stroke-width="2.4" stroke-linecap="round" fill="none"/>'+
+   '<rect x="8" y="-11" width="13" height="5" rx="2" fill="#e8a93a" transform="rotate(30 14 -8)"/></g>'}
+  var SLEIGH='<svg viewBox="0 0 290 100"><g class="bob">'+
+   '<path d="M150 68L196 66M196 66L246 64" stroke="#e8a93a" stroke-width="1.6" fill="none"/>'+
+   RENNA(255,52,false)+RENNA(205,56,true)+
+   '<path d="M6 58h116c0 14-8 22-22 22H28c-14 0-22-8-22-22z" fill="#7a1420"/><path d="M4 88c40 4 86 4 112 0 12-2 18-10 16-22" stroke="#e8a93a" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M34 80v8M92 80v8" stroke="#e8a93a" stroke-width="3.5"/>'+
+   '<ellipse cx="22" cy="46" rx="17" ry="15" fill="#6b4328"/><path d="M14 33c4 4 10 4 14 0" stroke="#e8a93a" stroke-width="3" fill="none"/>'+
+   '<rect x="42" y="32" width="42" height="30" rx="14" fill="#c8252f"/><circle cx="66" cy="26" r="12" fill="#f2c6a0"/><path d="M54 28c0 14 6 20 12 20s12-6 12-20c-4 5-8 7-12 7s-8-2-12-7z" fill="#fff"/><circle cx="71" cy="24" r="1.7" fill="#1c1410"/><circle cx="62" cy="24" r="1.7" fill="#1c1410"/><path d="M55 21c0-11 6-17 13-17 5 0 9 3 11 7 2 4 5 6 8 7l-2 5H55z" fill="#c8252f"/><rect x="54" y="18" width="28" height="7" rx="3.5" fill="#fff"/><circle cx="87" cy="14" r="4.5" fill="#fff"/>'+
+   '<g class="mug"><path d="M78 44c10-2 14 2 16 6" stroke="#c8252f" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="90" y="28" width="18" height="24" rx="4" fill="#f0b53c" stroke="#ece8d8" stroke-width="3"/><path d="M108 33h4a4.5 4.5 0 0 1 0 12h-4" fill="none" stroke="#ece8d8" stroke-width="3"/><path d="M88 28c0-6 5-8 8-5 2-4 7-4 9 0 4-1 6 3 4 6z" fill="#fff8e0"/></g>'+
+   '</g></svg>';
+  
+
   // Novità ed eventi: si leggono da eventi.json. La sezione compare solo se c'è almeno un evento non passato.
   (function () {
     var sec = document.getElementById("eventi");
@@ -302,6 +343,7 @@
             li.appendChild(box); list.appendChild(li);
           });
         if (list.children.length) sec.hidden = false;
+        if (list.children.length && d.eventi.some(function (e) { return e && e.tema === "natale" && e._last && e._last >= oggi; })) zNatale(sec, "slitta");
       })
       .catch(function () { /* nessun evento: la sezione resta nascosta */ });
   })();

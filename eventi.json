@@ -1,4 +1,11 @@
 {
-  "aggiornato": "",
-  "eventi": []
+  "aggiornato": "2026-12-04",
+  "eventi": [
+    {
+      "titolo": "Zimurgo's Christmas Eve",
+      "data": "2026-12-24",
+      "dettaglio": "La vigilia di Natale da Zimurgo.",
+      "tema": "natale"
+    }
+  ]
 }
